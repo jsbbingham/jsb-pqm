@@ -12,6 +12,12 @@ JSB-PQM is a Windows desktop recreation of **AOMEI Partition Assistant Professio
 
 ## Install (Windows)
 
+Download the latest installer from [GitHub Releases](https://github.com/jsbbingham/jsb-pqm/releases), or build it locally:
+
+```bat
+build-setup.cmd
+```
+
 Run the installer:
 
 ```bat
@@ -43,6 +49,8 @@ This uses `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, requires no S
 - `dist\jsb-pqm-cli.exe` — console companion exposing the same engine and state
 - `dist\jsb-pqm-setup.exe` — single-file per-user installer (`build-setup.cmd`)
 - `dist\jsb-pqm-portable.zip` — portable GUI + CLI package (`package.cmd`)
+
+The repository includes a GitHub Actions workflow template at `docs/github-actions-build.yml`. Move it to `.github/workflows/build.yml` and push with a token that has the `workflow` scope to enable CI.
 
 ## Run
 

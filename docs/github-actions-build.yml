@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build application and installer
+        shell: cmd
+        run: build-setup.cmd
+
+      - name: Run acceptance suite
+        shell: cmd
+        run: dist\jsb-pqm-cli.exe --cli selftest
+
+      - name: Package portable build
+        shell: cmd
+        run: package.cmd
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: jsb-pqm-windows
+          path: |
+            dist/jsb-pqm.exe
+            dist/jsb-pqm-cli.exe
+            dist/jsb-pqm-setup.exe
+            dist/jsb-pqm-portable.zip
+          if-no-files-found: error
